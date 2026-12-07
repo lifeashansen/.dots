@@ -59,6 +59,8 @@ declare -a core_packages=(
 )
 
 declare -a user_packages=(
+    "maven"
+    "gradle"
     "zed"
     "android-tools"
     "ddcutil"
@@ -121,11 +123,11 @@ declare -a user_packages_aur=(
 declare -a groups=("docker" "wireshark" "libvirt" "kvm")
 
 declare -a user_services=("warp-taskbar")
-declare -a system_services=("ly@tty1" "docker" "warp-svc")
+declare -a system_services=("docker" "warp-svc")
 
 function install_core_packages() {
-    sudo pacman -S --needed --noconfirm "${core_packages[@]}"
     echo "Installing core packages"
+    sudo pacman -S --needed --noconfirm "${core_packages[@]}"
 }
 
 function install_user_packages() {
@@ -159,11 +161,6 @@ function enable_system_services() {
     done
 }
 
-function additional_setup() {
-    echo "Additional setup"
-    powerprofilesctl set performance
-}
-
 function sync_dotfiles() {
     #TODO: Stow dotfiles
     echo "Syncing dotfiles"
@@ -181,22 +178,14 @@ function install_homebrew() {
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 }
 
-function install_spicetify() {
-    echo "Installing spicetify"
-    sudo chmod a+wr /opt/spotify
-    sudo chmod a+wr /opt/spotify/Apps -R
-    curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
-    spicetify backup apply
-}
-
 install_core_packages
 install_user_packages
 install_aur_packages
 enable_system_services
 enable_user_services
 add_groups
-additional_setup
 sync_dotfiles
 apply_theme
 install_homebrew
-install_spicetify
+
+sudo systemctl reboot
