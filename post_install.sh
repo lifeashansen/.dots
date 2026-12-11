@@ -42,6 +42,21 @@ function setup_rust_toolchain() {
     rustup component add rust-analyzer rust-src
 }
 
+function setup_golang_dev_dependencies() {
+    # air, sqlc, goose, govuln
+    #
+    declare -a go_deps = ( 
+        "github.com/air-verse/air@latest"
+
+    )
+
+    for dep in "${go_deps[@]}"; do
+        go install "${dep}"
+    done
+
+}
+
+setup_golang_dev_dependencies
 pull_docker_containers
-install_spicetify
-setup_rust_toolchain
+# install_spicetify
+# setup_rust_toolchain

@@ -3,17 +3,6 @@
 username="hansen"
 
 declare -a core_packages=(
-    "xdg-desktop-portal"
-    "xdg-desktop-portal-gnome"
-    "polkit"
-    "polkit-gnome"
-    "gnome-keyring"
-    "niri"
-    "swayosd"
-    "swaync"
-    "papirus-icon-theme"
-    "adw-gtk-theme"
-    "network-manager-applet"
     "neovim"
     "tree-sitter-cli"
     "alacritty"
@@ -24,15 +13,9 @@ declare -a core_packages=(
     "direnv"
     "zoxide"
     "easyeffects"
-    "kvantum"
     "fzf"
     "github-cli"
-    "blueman"
     "ripgrep"
-    "gvfs"
-    "gvfs-mtp"
-    "kdeconnect"
-    "sshfs"
     "zip"
     "unzip"
     "jq"
@@ -40,22 +23,11 @@ declare -a core_packages=(
     "ly"
     "man-db"
     "man-pages"
-    "thunar"
     "net-tools"
     "paru"
-    "pavucontrol"
     "power-profiles-daemon"
-    "swaybg"
-    "swaylock"
-    "swayidle"
-    "hyprpicker"
     "ttf-iosevka-nerd"
-    "waybar"
-    "wlsunset"
     "wl-clipboard"
-    "cliphist"
-    "fuzzel"
-    "xwayland-satellite"
 )
 
 declare -a user_packages=(
@@ -63,19 +35,13 @@ declare -a user_packages=(
     "gradle"
     "zed"
     "android-tools"
-    "ddcutil"
     "lorem"
     "evince"
     "filelight"
-    "guvcview"
-    "gnome-calculator"
     "lua"
     "nodejs"
     "obs-studio"
-    "mpv"
-    "mpv-mpris"
     "yt-dlp"
-    "wireshark-qt"
     "typescript"
     "tldr"
     "telegram-desktop"
@@ -87,8 +53,6 @@ declare -a user_packages=(
     "postgresql"
     "pnpm"
     "npm"
-    "lazygit"
-    "gimp"
     "freedownloadmanager"
     "docker"
     "docker-compose"
@@ -109,7 +73,6 @@ declare -a user_packages=(
     "drawio-desktop"
     "pear-desktop"
     "shfmt"
-    "blender"
 )
 
 declare -a user_packages_aur=(
@@ -120,7 +83,7 @@ declare -a user_packages_aur=(
     "onlyoffice-bin"
 )
 
-declare -a groups=("docker" "wireshark" "libvirt" "kvm")
+declare -a groups=("docker" "libvirt" "kvm")
 
 declare -a user_services=("warp-taskbar")
 declare -a system_services=("docker" "warp-svc")
@@ -166,13 +129,6 @@ function sync_dotfiles() {
     echo "Syncing dotfiles"
 }
 
-function apply_theme() {
-    echo "Applying theme"
-    gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3-dark"
-    gsettings set org.gnome.desktop.interface icon-theme "Papirus-Dark"
-    gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
-}
-
 function install_homebrew() {
     echo "Installing homebrew"
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -185,7 +141,6 @@ enable_system_services
 enable_user_services
 add_groups
 sync_dotfiles
-apply_theme
 install_homebrew
 
 sudo systemctl reboot
