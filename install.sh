@@ -16,11 +16,11 @@ declare -a core_packages=(
     "fzf"
     "github-cli"
     "ripgrep"
+    "kdeconnect"
     "zip"
     "unzip"
     "jq"
     "stow"
-    "ly"
     "man-db"
     "man-pages"
     "net-tools"
@@ -31,16 +31,18 @@ declare -a core_packages=(
 )
 
 declare -a user_packages=(
+    "okular"
+    "evince"
     "maven"
     "gradle"
     "zed"
     "android-tools"
+    "ddcutil"
     "lorem"
-    "evince"
     "filelight"
-    "lua"
     "nodejs"
     "obs-studio"
+    "haruna"
     "yt-dlp"
     "typescript"
     "tldr"
@@ -49,7 +51,6 @@ declare -a user_packages=(
     "uv"
     "qemu-full"
     "virt-manager"
-    "sqlc"
     "postgresql"
     "pnpm"
     "npm"
@@ -60,6 +61,8 @@ declare -a user_packages=(
     "minikube"
     "helm"
     "kubectl"
+    "kubeadm"
+    "kubelet"
     "ansible"
     "terraform"
     "go"
@@ -73,6 +76,7 @@ declare -a user_packages=(
     "drawio-desktop"
     "pear-desktop"
     "shfmt"
+
 )
 
 declare -a user_packages_aur=(
@@ -136,11 +140,9 @@ function install_homebrew() {
 
 install_core_packages
 install_user_packages
-install_aur_packages
+# install_aur_packages
 enable_system_services
 enable_user_services
 add_groups
 sync_dotfiles
 install_homebrew
-
-sudo systemctl reboot
