@@ -28,9 +28,12 @@ declare -a core_packages=(
     "power-profiles-daemon"
     "ttf-iosevka-nerd"
     "wl-clipboard"
+    "flatpak"
 )
 
 declare -a user_packages=(
+    "steam"
+    "intellij-idea-oss"
     "maven"
     "gradle"
     "zed"
