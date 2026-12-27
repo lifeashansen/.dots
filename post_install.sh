@@ -19,6 +19,7 @@ declare -a my_containers=(
 
 )
 
+
 function pull_docker_containers() {
     for image in ${my_containers[@]}; do
         docker pull "$image"
@@ -49,7 +50,7 @@ function setup_rust_toolchain() {
 function setup_golang_dev_dependencies() {
     # air, sqlc, goose, govuln
     #
-    declare -a go_deps = ( 
+    declare -a go_deps=( 
         "github.com/air-verse/air@latest"
 
     )
@@ -57,10 +58,15 @@ function setup_golang_dev_dependencies() {
     for dep in "${go_deps[@]}"; do
         go install "${dep}"
     done
+}
 
+
+function clean_up(){
+	rm install.log
 }
 
 setup_golang_dev_dependencies
 pull_docker_containers
-# install_spicetify
-# setup_rust_toolchain
+install_spicetify
+setup_rust_toolchain
+clean_up
