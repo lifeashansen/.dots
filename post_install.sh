@@ -25,6 +25,10 @@ function pull_docker_containers() {
     done
 }
 
+function install_sdkman() {
+	curl -s "https://get.sdkman.io" | zsh
+}
+
 function install_spicetify() {
     echo "Installing spicetify"
     # Launch spotify and sign in to create prefs dir
