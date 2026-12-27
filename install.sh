@@ -145,6 +145,21 @@ function install_homebrew() {
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 }
 
+function setup_flatpak_remotes() {
+    flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+}
+
+declare -a homebrew_packages=(
+    "k6"
+    "floci-io/floci/floci"
+)
+
+function install_homebrew_packages() {
+    for package in "${homebrew_packages[@]}"; do
+        brew install "$package"
+    done
+}
+
 install_core_packages
 install_user_packages
 install_aur_packages
@@ -153,5 +168,6 @@ enable_user_services
 add_groups
 sync_dotfiles
 install_homebrew
+setup_flatpak_remotes
 
 sudo systemctl reboot
